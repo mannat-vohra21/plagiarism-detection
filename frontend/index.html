@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlagiScan – Plagiarism Detector</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --panel: #131a30;
+    --panel-2: #1a2342;
+    --line: #26325a;
+    --text: #e8ecff;
+    --muted: #8f9bc4;
+    --accent: #6c8cff;
+    --low: #3ddc97;
+    --moderate: #ffb84d;
+    --high: #ff5d73;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: radial-gradient(1200px 600px at 80% -10%, #1b2760 0%, transparent 60%), var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1050px; margin: 0 auto; padding: 32px 20px 60px; }
+  header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  h1 { margin: 0; font-size: 28px; letter-spacing: .3px; }
+  h1 span { color: var(--accent); }
+  .sub { color: var(--muted); margin: 6px 0 0; font-size: 14px; }
+  .status { font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); }
+  .status i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #666; margin-right: 6px; }
+  .status.on i { background: var(--low); box-shadow: 0 0 8px var(--low); }
+  .status.off i { background: var(--high); }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 26px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+  .card h2 { margin: 0 0 12px; font-size: 15px; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; }
+  label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  input[type=text], textarea {
+    width: 100%; background: var(--panel-2); color: var(--text);
+    border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+    font: inherit; outline: none; transition: border-color .15s;
+  }
+  input[type=text]:focus, textarea:focus { border-color: var(--accent); }
+  textarea { height: 190px; resize: vertical; margin-top: 12px; }
+  .row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 12px; color: var(--muted); }
+  .file-btn { cursor: pointer; color: var(--accent); border: 1px dashed var(--line); padding: 5px 10px; border-radius: 8px; }
+  .file-btn:hover { border-color: var(--accent); }
+  .file-btn input { display: none; }
+
+  .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 24px 0; }
+  button {
+    font: inherit; cursor: pointer; border-radius: 12px; padding: 12px 26px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--text); transition: transform .1s, border-color .15s;
+  }
+  button:hover { border-color: var(--accent); }
+  button:active { transform: scale(.97); }
+  button.primary { background: linear-gradient(135deg, #5b7bff, #8a5bff); border: none; font-weight: 600; }
+  button:disabled { opacity: .55; cursor: wait; }
+
+  .error { display: none; background: rgba(255,93,115,.12); border: 1px solid var(--high); color: #ffb3bd; padding: 12px 16px; border-radius: 12px; text-align: center; margin-bottom: 18px; }
+
+  .result { display: none; text-align: center; animation: pop .4s ease; }
+  @keyframes pop { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .gauge { position: relative; width: 190px; height: 190px; margin: 6px auto 10px; }
+  .gauge svg { transform: rotate(-90deg); }
+  .gauge .bg { stroke: var(--panel-2); }
+  .gauge .fg { transition: stroke-dashoffset 1s ease, stroke .3s; stroke-linecap: round; }
+  .gauge .num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .gauge .num b { font-size: 40px; }
+  .gauge .num small { color: var(--muted); }
+  .badge { display: inline-block; padding: 6px 18px; border-radius: 999px; font-weight: 700; letter-spacing: 1px; font-size: 14px; }
+  .badge.LOW { background: rgba(61,220,151,.15); color: var(--low); border: 1px solid var(--low); }
+  .badge.MODERATE { background: rgba(255,184,77,.15); color: var(--moderate); border: 1px solid var(--moderate); }
+  .badge.HIGH { background: rgba(255,93,115,.15); color: var(--high); border: 1px solid var(--high); }
+  .names { margin-top: 12px; color: var(--muted); font-size: 14px; }
+  .names b { color: var(--text); }
+  .hint { margin-top: 8px; font-size: 13px; color: var(--muted); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
+  td.LOW { color: var(--low); } td.MODERATE { color: var(--moderate); } td.HIGH { color: var(--high); }
+  .empty { color: var(--muted); text-align: center; padding: 14px; font-size: 14px; }
+  .history { margin-top: 22px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Plagi<span>Scan</span></h1>
+      <p class="sub">Compare two documents using word frequency &amp; cosine similarity</p>
+    </div>
+    <div class="status" id="status"><i></i><span>checking server…</span></div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Document A</h2>
+      <label for="name1">Name</label>
+      <input type="text" id="name1" value="Doc A">
+      <textarea id="text1" placeholder="Paste text here or upload a .txt file…"></textarea>
+      <div class="row">
+        <span id="count1">0 words</span>
+        <label class="file-btn">Upload .txt<input type="file" accept=".txt,text/plain" data-target="1"></label>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Document B</h2>
+      <label for="name2">Name</label>
+      <input type="text" id="name2" value="Doc B">
+      <textarea id="text2" placeholder="Paste text here or upload a .txt file…"></textarea>
+      <div class="row">
+        <span id="count2">0 words</span>
+        <label class="file-btn">Upload .txt<input type="file" accept=".txt,text/plain" data-target="2"></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="primary" id="compareBtn">Compare documents</button>
+    <button id="sampleHigh">Try sample (similar)</button>
+    <button id="sampleLow">Try sample (different)</button>
+    <button id="clearBtn">Clear</button>
+  </div>
+
+  <div class="error" id="error"></div>
+
+  <div class="card result" id="result">
+    <div class="gauge">
+      <svg width="190" height="190" viewBox="0 0 190 190">
+        <circle class="bg" cx="95" cy="95" r="80" fill="none" stroke-width="14"/>
+        <circle class="fg" id="arc" cx="95" cy="95" r="80" fill="none" stroke-width="14"
+                stroke-dasharray="502.65" stroke-dashoffset="502.65"/>
+      </svg>
+      <div class="num"><b id="score">0%</b><small>similarity</small></div>
+    </div>
+    <span class="badge" id="verdict">LOW</span>
+    <div class="names"><b id="rA"></b> vs <b id="rB"></b></div>
+    <div class="hint" id="hint"></div>
+  </div>
+
+  <div class="card history">
+    <h2>History (this session)</h2>
+    <div id="historyBody"><div class="empty">No comparisons yet.</div></div>
+  </div>
+</div>
+
+<script>
+  // Change this if your server runs somewhere else.
+  const API_URL = "http://localhost:8080/compare";
+
+  const $ = (id) => document.getElementById(id);
+  const history = [];
+  const CIRC = 2 * Math.PI * 80;
+  const COLORS = { LOW: "#3ddc97", MODERATE: "#ffb84d", HIGH: "#ff5d73" };
+  const HINTS = {
+    LOW: "Documents are mostly different.",
+    MODERATE: "Some overlap found – worth a closer look.",
+    HIGH: "Very high overlap – likely copied or paraphrased."
+  };
+
+  // ---- word counters + file upload ----
+  function wordCount(t) { return (t.trim().match(/\S+/g) || []).length; }
+  [1, 2].forEach((n) => {
+    $("text" + n).addEventListener("input", () => {
+      $("count" + n).textContent = wordCount($("text" + n).value) + " words";
+    });
+  });
+  document.querySelectorAll("input[type=file]").forEach((inp) => {
+    inp.addEventListener("change", () => {
+      const file = inp.files[0];
+      if (!file) return;
+      const n = inp.dataset.target;
+      const reader = new FileReader();
+      reader.onload = () => {
+        $("text" + n).value = reader.result;
+        $("name" + n).value = file.name;
+        $("text" + n).dispatchEvent(new Event("input"));
+      };
+      reader.readAsText(file);
+      inp.value = "";
+    });
+  });
+
+  // ---- helpers ----
+  function setDocs(n1, t1, n2, t2) {
+    $("name1").value = n1; $("text1").value = t1;
+    $("name2").value = n2; $("text2").value = t2;
+    [1, 2].forEach((n) => $("text" + n).dispatchEvent(new Event("input")));
+  }
+  function showError(msg) {
+    $("error").textContent = msg;
+    $("error").style.display = "block";
+    $("result").style.display = "none";
+  }
+  function hideError() { $("error").style.display = "none"; }
+
+  function showResult(d) {
+    $("result").style.display = "block";
+    $("rA").textContent = d.docA;
+    $("rB").textContent = d.docB;
+    $("verdict").textContent = d.verdict;
+    $("verdict").className = "badge " + d.verdict;
+    $("hint").textContent = HINTS[d.verdict] || "";
+    const arc = $("arc");
+    arc.style.stroke = COLORS[d.verdict];
+    arc.style.strokeDashoffset = CIRC;
+    requestAnimationFrame(() => {
+      arc.style.strokeDashoffset = CIRC * (1 - Math.min(d.similarity, 100) / 100);
+    });
+    // count-up number animation
+    const start = performance.now();
+    (function tick(now) {
+      const p = Math.min((now - start) / 1000, 1);
+      $("score").textContent = (d.similarity * p).toFixed(2) + "%";
+      if (p < 1) requestAnimationFrame(tick);
+    })(start);
+  }
+
+  function addHistory(d) {
+    history.unshift(d);
+    const rows = history.map((h, i) =>
+      `<tr><td>${history.length - i}</td><td>${esc(h.docA)}</td><td>${esc(h.docB)}</td>` +
+      `<td>${h.similarity.toFixed(2)}%</td><td class="${h.verdict}">${h.verdict}</td></tr>`
+    ).join("");
+    $("historyBody").innerHTML =
+      `<table><tr><th>#</th><th>Doc A</th><th>Doc B</th><th>Score</th><th>Verdict</th></tr>${rows}</table>`;
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  }
+
+  // ---- server status ping ----
+  async function checkServer() {
+    const el = $("status");
+    try {
+      // GET gives 405 from our server, which still means it is alive
+      await fetch(API_URL, { method: "GET" });
+      el.className = "status on";
+      el.querySelector("span").textContent = "server online";
+    } catch (e) {
+      el.className = "status off";
+      el.querySelector("span").textContent = "server offline";
+    }
+  }
+
+  // ---- main compare call ----
+  async function compare() {
+    hideError();
+    const btn = $("compareBtn");
+    btn.disabled = true;
+    btn.textContent = "Comparing…";
+    try {
+      const body = new URLSearchParams({
+        name1: $("name1").value.trim() || "Document 1",
+        text1: $("text1").value,
+        name2: $("name2").value.trim() || "Document 2",
+        text2: $("text2").value
+      });
+      const res = await fetch(API_URL, { method: "POST", body });
+      const data = await res.json();
+      if (data.error) {
+        showError(data.error);
+      } else {
+        showResult(data);
+        addHistory(data);
+      }
+      $("status").className = "status on";
+      $("status").querySelector("span").textContent = "server online";
+    } catch (e) {
+      showError("Can't reach the server. Is 'java Server' running on port 8080?");
+      $("status").className = "status off";
+      $("status").querySelector("span").textContent = "server offline";
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Compare documents";
+    }
+  }
+
+  $("compareBtn").addEventListener("click", compare);
+  $("sampleHigh").addEventListener("click", () => setDocs(
+    "d1.txt", "Java is a popular programming language. It is used a lot.",
+    "d2.txt", "Java is a popular language used a lot in programming!"));
+  $("sampleLow").addEventListener("click", () => setDocs(
+    "d3.txt", "The cat sat on the mat.",
+    "d4.txt", "Quantum physics explains atoms."));
+  $("clearBtn").addEventListener("click", () => {
+    setDocs("Doc A", "", "Doc B", "");
+    hideError();
+    $("result").style.display = "none";
+  });
+
+  checkServer();
+  setInterval(checkServer, 8000);
+</script>
+</body>
+</html>
