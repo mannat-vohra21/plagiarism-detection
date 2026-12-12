@@ -1,0 +1,29 @@
+docA,docB,similarity,verdict
+Document 1,Document 2,100.0,HIGH
+Document 1,Document 2,0.0,LOW
+Essay A (original),Essay B (reworded),85.59,HIGH
+Essay A (original),Essay C (copied),64.91,MODERATE
+Essay A (original),Sports report,0.0,LOW
+Essay B (reworded),Essay C (copied),54.74,MODERATE
+Essay B (reworded),Sports report,0.0,LOW
+Essay C (copied),Sports report,0.0,LOW
+Essay A (original),Essay C (copied),64.91,MODERATE
+Essay A (original),Essay B (reworded),85.59,HIGH
+Essay A (original),Essay C (copied),64.91,MODERATE
+Essay A (original),Sports report,0.0,LOW
+Essay B (reworded),Essay C (copied),54.74,MODERATE
+Essay B (reworded),Sports report,0.0,LOW
+Essay C (copied),Sports report,0.0,LOW
+oops completed ques in class,create database company;,2.5,LOW
+Essay A (original),Essay B (reworded),85.59,HIGH
+Essay A (original),Essay C (copied),64.91,MODERATE
+Essay A (original),Sports report,0.0,LOW
+Essay B (reworded),Essay C (copied),54.74,MODERATE
+Essay B (reworded),Sports report,0.0,LOW
+Essay C (copied),Sports report,0.0,LOW
+Essay A (original),Essay B (reworded),85.59,HIGH
+Essay A (original),Essay C (copied),64.91,MODERATE
+Essay A (original),Sports report,0.0,LOW
+Essay B (reworded),Essay C (copied),54.74,MODERATE
+Essay B (reworded),Sports report,0.0,LOW
+Essay C (copied),Sports report,0.0,LOW

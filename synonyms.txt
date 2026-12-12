@@ -1,0 +1,196 @@
+# Words that mean the same thing. One group per line, separated by commas.
+# The first word of each group is the "main" word. Add your own groups to improve results.
+# Plurals and endings (s, ed, ing ...) are handled automatically, but irregular forms
+# (e.g. went / gone) must be listed.
+
+# --- size, speed, quantity ---
+big, large, huge, enormous, massive, giant, vast, great
+small, little, tiny, minor, compact, slight
+fast, quick, rapid, swift, speedy, prompt, quickly, rapidly, swiftly, promptly, hurry
+slow, sluggish, gradual, slowly, gradually
+many, numerous, several, multiple, plenty, countless
+few, handful, scarce
+increase, rise, raise, grow, climb, boost, expand, escalate, surge, rising, raising, growing, increasing, expanding
+decrease, reduce, cut, lower, lessen, diminish, decline, drop, shrink, fall, reducing, cutting
+more, extra, additional
+whole, entire, complete, full, total
+enough, sufficient, adequate
+
+# --- importance, quality ---
+important, significant, crucial, essential, vital, critical, key, major, serious, severe, grave
+good, great, excellent, fine, superb, wonderful, outstanding
+bad, poor, awful, terrible, horrible, dreadful
+new, modern, recent, latest, novel, fresh
+old, ancient, aged, elderly, outdated, former
+easy, simple, effortless, straightforward
+hard, difficult, tough, challenging, demanding
+strong, powerful, sturdy, robust, mighty
+weak, feeble, fragile, frail
+clear, obvious, evident, apparent, plain
+true, correct, accurate, right, genuine, real
+false, incorrect, wrong, untrue, fake
+different, distinct, unlike, diverse
+same, identical, equal, alike, similar, equivalent
+main, primary, principal, chief, leading, central
+useful, helpful, beneficial, valuable, advantageous
+dangerous, risky, hazardous, harmful, unsafe, threatening
+safe, secure, protected
+beautiful, pretty, lovely, gorgeous, attractive
+ugly, unattractive, hideous
+
+# --- feelings ---
+happy, glad, joyful, cheerful, pleased, delighted, content
+sad, unhappy, sorrowful, miserable, gloomy, depressed
+angry, furious, mad, irritated, annoyed, upset
+afraid, scared, frightened, fearful, terrified
+tired, exhausted, weary, fatigued, sleepy
+love, adore, cherish, like, enjoy
+hate, dislike, detest, despise, loathe
+smart, intelligent, clever, bright, brilliant, wise
+stupid, foolish, silly, dumb
+
+# --- actions ---
+begin, start, commence, initiate, launch, originate
+end, finish, conclude, complete, terminate, stop, cease
+use, utilize, employ, apply, using, used
+help, assist, aid, support
+show, display, demonstrate, exhibit, illustrate, reveal, present
+make, create, build, produce, construct, generate, form, develop, made, making
+get, obtain, acquire, receive, gain, gotten, got, earn
+give, provide, offer, supply, grant, deliver, gave, given
+take, grab, seize, grasp, took, taken
+buy, purchase, acquire, bought
+sell, vend, trade, market, sold
+say, state, declare, mention, claim, announce, said
+tell, inform, notify, advise, told
+ask, inquire, query, request, question
+answer, reply, response, respond
+think, believe, consider, suppose, assume, reckon, thought
+know, understand, realize, recognize, aware, knew, known
+look, see, observe, watch, view, notice, glance, saw, seen
+find, discover, locate, detect, found, spot
+need, require, demand, must, should
+want, desire, wish, crave, prefer
+try, attempt, endeavor, strive, seek
+keep, retain, preserve, maintain, hold, kept
+change, alter, modify, transform, convert, adjust, vary, shift, revise
+fix, repair, mend, resolve, solve, correct
+move, shift, relocate, transfer, travel
+go, leave, depart, exit, went, gone, going
+come, arrive, reach, approach, came
+run, sprint, race, jog, ran
+walk, stroll, stride, wander, hike
+talk, speak, chat, converse, discuss, communicate, spoke, spoken
+write, compose, draft, author, wrote, written
+read, scan, study, peruse
+learn, study, master, grasp
+teach, instruct, educate, train, coach, taught
+win, triumph, succeed, prevail, won
+lose, fail, forfeit, lost
+send, dispatch, forward, transmit, sent
+open, unlock, unseal
+close, shut, seal, closed
+break, smash, shatter, crack, broke, broken
+fight, battle, combat, struggle, clash
+kill, murder, slay, eliminate, destroy, ruin, wreck, demolish
+join, connect, link, unite, combine, merge, attach
+split, divide, separate, break, part
+choose, select, pick, opt, chose, chosen
+allow, permit, let, enable, authorize
+forbid, prohibit, ban, prevent, block
+avoid, evade, dodge, escape
+check, examine, inspect, verify, test, review, analyze, assess, evaluate
+copy, duplicate, replicate, imitate, plagiarize, clone, reproduce
+steal, take, rob, pilfer, borrow
+explain, clarify, describe, define
+plan, scheme, strategy, design, intend
+act, action, step, measure, steps, measures
+sit, sat, seat, rest, perch
+eat, consume, devour, dine, ate, eaten
+drink, sip, gulp, beverage
+sleep, nap, slumber, doze, rest, slept
+buy, shop
+
+# --- people, things, places ---
+person, individual, human, people, folks, humans, man, citizen
+child, kid, youngster, minor, children, kids, youth
+student, pupil, learner, scholar
+teacher, instructor, professor, tutor, lecturer, educator
+friend, buddy, pal, companion, mate
+boss, manager, supervisor, director, chief, leader
+worker, employee, laborer, staff
+government, authority, administration, regime, authorities, governments, officials, state
+company, firm, business, corporation, enterprise, organization
+country, nation, land, state
+city, town, metropolis, municipality
+house, home, residence, dwelling, building
+car, automobile, vehicle, auto, truck
+road, street, highway, path, route
+world, planet, earth, globe, global
+sea, ocean, marine
+ice, glacier, frost, frozen
+water, liquid, fluid
+heat, temperature, warmth, warming, hot
+cold, chilly, freezing, cool, frigid
+weather, climate
+threat, danger, risk, hazard, peril, menace
+problem, issue, trouble, difficulty, challenge, obstacle, complication
+idea, concept, notion, thought, theory, suggestion
+mistake, error, fault, blunder, bug, flaw, defect
+goal, aim, target, objective, purpose, intention
+job, task, work, occupation, career, profession, duty
+money, cash, funds, currency, finance, capital
+price, cost, charge, fee, expense, rate
+rule, law, regulation, policy, principle, guideline
+result, outcome, consequence, effect, impact, output
+reason, cause, motive, origin, source
+way, method, approach, technique, manner, means, procedure
+part, piece, section, portion, segment, fragment, component
+group, team, band, crowd, collection, set
+story, tale, narrative, account, report
+picture, image, photo, photograph, drawing, illustration
+song, tune, melody, track
+film, movie, picture, cinema
+game, match, contest, competition, tournament, sport
+championship, title, cup, trophy
+player, athlete, sportsman, competitor
+coach, trainer, mentor
+doctor, physician, medic, surgeon
+medicine, drug, medication, remedy, treatment, cure
+sick, ill, unwell, diseased, ailing
+disease, illness, sickness, ailment, infection
+food, meal, nourishment, cuisine, dish
+animal, creature, beast
+cat, feline, kitten
+dog, canine, puppy, hound
+rug, mat, carpet
+big, tall
+
+# --- technology ---
+computer, pc, laptop, machine, desktop
+program, software, application, app, code, script
+programming, coding, development
+language, tongue, dialect
+internet, web, online, network
+data, information, details, facts, figures, statistics
+device, gadget, tool, instrument, equipment
+file, document, record, paper, text
+website, site, webpage, portal
+server, host
+user, customer, client, consumer, buyer
+secure, protect, guard, defend, shield
+speed, velocity, pace
+store, save, keep, preserve
+delete, remove, erase, eliminate
+search, look, seek, hunt
+carbon, co2, greenhouse
+emission, pollution, discharge, exhaust, emit, pollutant, contamination
+energy, power, electricity, fuel
+environment, nature, ecology, surroundings
+science, research, study, investigation, experiment
+scientist, researcher, scholar
+quantum, subatomic
+atom, particle, molecule
+explain, justify, account
+popular, famous, well-known, common, widespread, prevalent, mainstream
+lot, many, plenty, much, often, frequently
